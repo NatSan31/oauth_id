@@ -6,12 +6,6 @@ return [
     |--------------------------------------------------------------------------
     | Third Party Services
     |--------------------------------------------------------------------------
-    |
-    | This file is for storing the credentials for third party services such
-    | as Mailgun, Postmark, AWS and more. This file provides the de facto
-    | location for this type of information, allowing packages to have
-    | a conventional file to locate the various service credentials.
-    |
     */
 
     'postmark' => [
@@ -34,18 +28,19 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
-    'discord' => [
-    'client_id' => env('1481876987696910336'),
-    'client_secret' => env('icdN0IXUhIRSs90dCnAlYHtyP2FHmQjt'),
-    'redirect' => env('http://127.0.0.1:8000/auth/discord/callback'),
-    'provider' => 'discord',
-],
 
-'spotify' => [
-    'client_id' => env('SPOTIFY_CLIENT_ID'),
-    'client_secret' => env('SPOTIFY_CLIENT_SECRET'),
-    'redirect' => env('SPOTIFY_REDIRECT_URI'),
-    'provider' => 'spotify',
-],
+  
+    'discord' => [
+        'client_id' => '1481876987696910336',
+        'client_secret' => 'icdN0IXUhIRSs90dCnAlYHtyP2FHmQjt',
+        'redirect' => 'http://127.0.0.1:8000/auth/discord/callback',
+    ],
+
+    
+    'spotify' => [
+        'client_id' => env('SPOTIFY_CLIENT_ID'),
+        'client_secret' => env('SPOTIFY_CLIENT_SECRET'),
+        'redirect' => env('SPOTIFY_REDIRECT_URI'),
+    ],
 
 ];

@@ -8,27 +8,18 @@ use SocialiteProviders\Manager\SocialiteWasCalled;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
         //
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        
         Event::listen(function (SocialiteWasCalled $event) {
             
-            // Configuración para Discord
-            $event->extendConfig('discord', \SocialiteProviders\Discord\Provider::class);
+            $event->extendSocialite('discord', \SocialiteProviders\Discord\Provider::class);
             
-            $event->extendConfig('spotify', \SocialiteProviders\Spotify\Provider::class);
-            
+            $event->extendSocialite('spotify', \SocialiteProviders\Spotify\Provider::class);
         });
     }
 }

@@ -1,7 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
-use Illuminate\Support\Facades\Route;
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -18,3 +18,19 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+use Laravel\Socialite\Facades\Socialite;
+use Illuminate\Support\Facades\Route;
+
+// Esta ruta envía al usuario a Discord
+Route::get('/auth/discord/redirect', function () {
+    return Socialite::driver('discord')->redirect();
+});
+
+// Esta ruta recibe la respuesta de Discord
+Route::get('/auth/discord/callback', function () {
+    $user = Socialite::driver('discord')->user();
+    
+    // Esto es para que veas en pantalla que SÍ funcionó y trajo tus datos
+    dd($user);
+});
