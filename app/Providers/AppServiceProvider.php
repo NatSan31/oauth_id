@@ -21,13 +21,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // Este evento permite que Laravel reconozca a Discord y Spotify
+        
         Event::listen(function (SocialiteWasCalled $event) {
             
             // Configuración para Discord
             $event->extendConfig('discord', \SocialiteProviders\Discord\Provider::class);
             
-            // Configuración para Spotify (ya te lo dejo listo)
             $event->extendConfig('spotify', \SocialiteProviders\Spotify\Provider::class);
             
         });
