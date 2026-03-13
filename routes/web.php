@@ -1,36 +1,28 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
-
+use Illuminate\Support\Facades\Route;
+use Laravel\Socialite\Facades\Socialite;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
 
-Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-});
-
-require __DIR__.'/auth.php';
-
-use Laravel\Socialite\Facades\Socialite;
-use Illuminate\Support\Facades\Route;
-
-// Esta ruta envía al usuario a Discord
 Route::get('/auth/discord/redirect', function () {
     return Socialite::driver('discord')->redirect();
 });
 
-// Esta ruta recibe la respuesta de Discord
 Route::get('/auth/discord/callback', function () {
-    $user = Socialite::driver('discord')->user();
-    
-    // Esto es para que veas en pantalla que SÍ funcionó y trajo tus datos
+    $user = Socialite::driver('discord')->stateless()->user();
+    dd($user);
+});
+
+
+Route::get('/auth/spotify/redirect', function () {
+    return Socialite::driver('spotify')->redirect();
+});
+
+Route::get('/auth/spotify/callback', function () {
+    $user = Socialite::driver('spotify')->stateless()->user();
     dd($user);
 });
