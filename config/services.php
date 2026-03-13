@@ -35,15 +35,17 @@ return [
         ],
     ],
     'discord' => [
-    'client_id' => env('DISCORD_CLIENT_ID'),
-    'client_secret' => env('DISCORD_CLIENT_SECRET'),
-    'redirect' => env('DISCORD_REDIRECT_URI'),
+    'client_id' => env('1481876987696910336'),
+    'client_secret' => env('icdN0IXUhIRSs90dCnAlYHtyP2FHmQjt'),
+    'redirect' => env('http://127.0.0.1:8000/auth/discord/callback'),
+    'provider' => 'discord',
 ],
 
 'spotify' => [
     'client_id' => env('SPOTIFY_CLIENT_ID'),
     'client_secret' => env('SPOTIFY_CLIENT_SECRET'),
     'redirect' => env('SPOTIFY_REDIRECT_URI'),
+    'provider' => 'spotify',
 ],
 
 ];
