@@ -38,9 +38,9 @@ return [
 
     
     'spotify' => [
-        'client_id' => env('SPOTIFY_CLIENT_ID'),
-        'client_secret' => env('SPOTIFY_CLIENT_SECRET'),
-        'redirect' => env('SPOTIFY_REDIRECT_URI'),
+        'client_id' => 'fc6116227e9a4174b7fa68de28afbc6c',
+        'client_secret' => '7e3c643cfa9e4c78a66b09cb1cb1c1f5',
+        'redirect' => 'http://127.0.0.1:8000/auth/spotify/callback',
     ],
 
 ];
